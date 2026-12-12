@@ -1,0 +1,21 @@
+services:
+  rust-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rust-api
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.example
+    environment:
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "3000"
+      DATABASE_URL: "sqlite:///app/data/rust_api.db?mode=rwc"
+      RUST_LOG: "rust_api=info,tower_http=info"
+    volumes:
+      - rust_api_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rust_api_data:

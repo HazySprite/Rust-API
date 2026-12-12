@@ -1,0 +1,70 @@
+[package]
+name = "rust-api"
+version = "0.1.0"
+edition = "2024"
+description = "Production-ready E-Commerce, Payment & Booking REST API applying Rust-101 and Rust-Advance patterns"
+license = "MIT"
+
+[lib]
+name = "rust_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-api"
+path = "src/main.rs"
+
+[dependencies]
+# Async Runtime & Web Framework (rust-101 Ch.21 + rust-advance Ch.17-18)
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["cors", "trace", "request-id", "limit", "timeout"] }
+async-trait = "0.1"
+
+# Serialization & Validation (rust-101 Ch.26)
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database & Migrations (SQLite via sqlx, Repository-abstracted for Postgres swap)
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "chrono", "migrate"] }
+
+# Error Handling & Observability (rust-101 Ch.26, 28, 31 + rust-advance Ch.21)
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Auth, Security & Cryptography (Argon2id, JWT HS256, HMAC-SHA256 Webhooks)
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+jsonwebtoken = "9"
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"
+
+# Time, Identifiers & Config
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+dotenvy = "0.15"
+
+# OpenAPI 3.1 / Swagger UI
+utoipa = { version = "5", features = ["axum_extras", "chrono"] }
+utoipa-swagger-ui = { version = "9", features = ["axum", "vendored"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+too_many_lines = "allow"
